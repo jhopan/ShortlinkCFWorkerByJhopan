@@ -1,0 +1,27 @@
+{
+  "name": "cloudflare-url-shortener",
+  "version": "1.0.0",
+  "description": "URL Shortener menggunakan Cloudflare Workers & KV",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "kv:create": "wrangler kv:namespace create SHORTLINKS",
+    "kv:list": "wrangler kv:key list --namespace-id=",
+    "secret:username": "wrangler secret put ADMIN_USERNAME",
+    "secret:password": "wrangler secret put ADMIN_PASSWORD"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "url-shortener",
+    "qr-code",
+    "serverless"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

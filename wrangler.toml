@@ -1,0 +1,47 @@
+# =====================================================
+# CLOUDFLARE WORKERS CONFIGURATION v2.0
+# =====================================================
+
+name = "url-shortener"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# =====================================================
+# KV NAMESPACE - WAJIB!
+# =====================================================
+# 1. Buat KV: wrangler kv:namespace create "SHORTLINKS"
+# 2. Copy ID yang muncul
+# 3. Paste di bawah ini
+
+[[kv_namespaces]]
+binding = "SHORTLINKS"
+id = "6446bc3090ff4703bc62693709af3123"
+
+# Preview (opsional, untuk dev):
+# wrangler kv:namespace create "SHORTLINKS" --preview
+# [[kv_namespaces]]
+# binding = "SHORTLINKS"
+# preview_id = "PASTE_PREVIEW_ID_HERE"
+
+# =====================================================
+# CUSTOM DOMAIN (OPSIONAL)
+# =====================================================
+# Jika pakai custom domain, uncomment & sesuaikan:
+
+# [[routes]]
+# pattern = "jhopan.biz/*"
+# zone_name = "jhopan.biz"
+
+# [[routes]]
+# pattern = "*.jhopan.biz/*"
+# zone_name = "jhopan.biz"
+
+# ATAU setup via Dashboard: Workers → Triggers → Add Route
+
+# =====================================================
+# CATATAN PENTING
+# =====================================================
+# ✅ Tanpa custom domain: Pakai *.workers.dev (GRATIS!)
+# ✅ Dengan custom domain: Edit index.js baris 17 (CD: 'domain.com')
+# ✅ File size: ~25KB (limit: 1MB) ✅
+# ✅ Free tier: 100k requests/day ✅
