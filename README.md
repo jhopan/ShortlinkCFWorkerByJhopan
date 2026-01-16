@@ -16,12 +16,14 @@ Buat shortlink, generate QR code dengan logo custom, track analytics, dan manage
 ## ✨ Fitur Unggulan
 
 ### 🔗 URL Shortener
+
 - **Custom Slug**: Buat shortlink dengan nama yang mudah diingat
 - **Auto Slug**: Generate random slug otomatis
 - **Workers.dev Support**: Gratis tanpa perlu domain pribadi
 - **Custom Domain**: Support wildcard subdomain (optional)
 
 ### 📱 QR Code Generator
+
 - **3 Format**: PNG, JPG, SVG
 - **Logo Support**: Upload logo di tengah QR (max 200KB)
 - **HD Quality**: 2400x2400px untuk PNG/JPG
@@ -29,6 +31,7 @@ Buat shortlink, generate QR code dengan logo custom, track analytics, dan manage
 - **Client-side Conversion**: Logo di PNG/JPG menggunakan Canvas API
 
 ### 📊 Dashboard & Analytics
+
 - **Click Tracking**: Monitor jumlah klik per link
 - **Expiration Timer**: Countdown hari tersisa
 - **Bulk Management**: Create, view, delete multiple links
@@ -36,6 +39,7 @@ Buat shortlink, generate QR code dengan logo custom, track analytics, dan manage
 - **Black & White Theme**: Desain minimal dan elegant
 
 ### 🔐 Security & Management
+
 - **Login System**: Cookie-based authentication (24 jam)
 - **Password Protection**: Secure admin access
 - **Link Expiration**: Auto-delete setelah expired
@@ -43,6 +47,7 @@ Buat shortlink, generate QR code dengan logo custom, track analytics, dan manage
 - **Blocked Subdomains**: Reserved keywords protection
 
 ### 🎨 Custom Features
+
 - **Landing Pages**: Custom message sebelum redirect
 - **Logo Upload**: Base64 conversion otomatis
 - **Multi-format QR**: Choose format saat download
@@ -73,6 +78,7 @@ wrangler kv:namespace create SHORTLINKS
 ```
 
 **Output:**
+
 ```
 { binding = "SHORTLINKS", id = "abc123def456..." }
 ```
@@ -97,10 +103,10 @@ Edit `index.js` baris 45-47:
 
 ```javascript
 const C = {
-  CD: "",  // Custom domain (kosongkan untuk workers.dev)
-  APath: "/shortlink",  // Path untuk dashboard
-  APass: "GANTI_PASSWORD_ANDA",     // 👈 WAJIB GANTI!
-  AEmail: "GANTI_EMAIL_ANDA",       // 👈 WAJIB GANTI!
+  CD: "", // Custom domain (kosongkan untuk workers.dev)
+  APath: "/shortlink", // Path untuk dashboard
+  APass: "GANTI_PASSWORD_ANDA", // 👈 WAJIB GANTI!
+  AEmail: "GANTI_EMAIL_ANDA", // 👈 WAJIB GANTI!
   BS: ["www", "admin", "api", "mail", "smtp", "ftp", "qr"],
   ML: 100,
   DS: "go",
@@ -139,6 +145,7 @@ Login dengan email & password yang Anda set di step 5.
 3. **Click** "Create Shortlink"
 
 **Hasil:**
+
 ```
 ✅ Shortlink: https://worker-anda.workers.dev/github
 📱 QR Code: Download PNG/JPG/SVG
@@ -153,6 +160,7 @@ Login dengan email & password yang Anda set di step 5.
 2. **Click** "📥 Download HD"
 
 **QR Code Features:**
+
 - ✅ Logo di tengah (20% ukuran QR)
 - ✅ Margin 200px (10%) di semua sisi
 - ✅ White background
@@ -167,6 +175,7 @@ Landing Message: "Selamat datang! Anda akan diarahkan ke GitHub saya."
 ```
 
 **User Experience:**
+
 1. User klik shortlink
 2. Muncul landing page dengan pesan Anda
 3. Auto-redirect dalam 3 detik (+ tombol manual)
@@ -196,10 +205,10 @@ Landing Message: "Selamat datang! Anda akan diarahkan ke GitHub saya."
 
 ### 📌 File yang TIDAK di-upload
 
-| File | Alasan |
-|------|--------|
-| `index-V1.js` | Berisi kredensial akun pribadi |
-| `index-Pengembangan-Custom-QR.js` | Masih dalam development |
+| File                              | Alasan                         |
+| --------------------------------- | ------------------------------ |
+| `index-V1.js`                     | Berisi kredensial akun pribadi |
+| `index-Pengembangan-Custom-QR.js` | Masih dalam development        |
 
 **PENTING:** Jangan upload file V1 atau file pengembangan ke GitHub untuk keamanan!
 
@@ -210,17 +219,20 @@ Landing Message: "Selamat datang! Anda akan diarahkan ke GitHub saya."
 ### Setup Lengkap (Recommended)
 
 **Windows:**
+
 ```powershell
 .\scripts\setup.ps1
 ```
 
 **Linux/Mac:**
+
 ```bash
 chmod +x scripts/setup.sh
 ./scripts/setup.sh
 ```
 
 **Script ini akan:**
+
 1. ✅ Check instalasi Wrangler
 2. ✅ Login ke Cloudflare
 3. ✅ Create KV namespace
@@ -230,11 +242,13 @@ chmod +x scripts/setup.sh
 ### Clear KV Data
 
 **Windows:**
+
 ```powershell
 .\scripts\clear-kv.ps1
 ```
 
 **Linux/Mac:**
+
 ```bash
 chmod +x scripts/clear-kv.sh
 ./scripts/clear-kv.sh
@@ -249,11 +263,13 @@ chmod +x scripts/clear-kv.sh
 ### Kenapa Pakai Custom Domain?
 
 **Tanpa domain:**
+
 ```
 https://worker-anda.workers.dev/github
 ```
 
 **Dengan domain:**
+
 ```
 https://go.yourdomain.com/github
 https://blog.yourdomain.com/post1
@@ -266,7 +282,7 @@ https://promo.yourdomain.com/sale
 
 ```javascript
 const C = {
-  CD: "yourdomain.com",  // 👈 Domain Anda
+  CD: "yourdomain.com", // 👈 Domain Anda
   // ... config lainnya
 };
 ```
@@ -275,9 +291,9 @@ const C = {
 
 **Dashboard Cloudflare → DNS → Add Record:**
 
-| Type | Name | Content | Proxy |
-|------|------|---------|-------|
-| CNAME | * | nama-worker.workers.dev | ✅ Proxied |
+| Type  | Name | Content                 | Proxy      |
+| ----- | ---- | ----------------------- | ---------- |
+| CNAME | \*   | nama-worker.workers.dev | ✅ Proxied |
 
 #### 3. Routes di wrangler.toml
 
@@ -294,6 +310,7 @@ wrangler deploy
 ```
 
 **Test:**
+
 ```
 https://go.yourdomain.com/github  ✅
 https://blog.yourdomain.com/post1 ✅
@@ -334,24 +351,26 @@ https://blog.yourdomain.com/post1 ✅
 
 ### Teknologi Stack
 
-| Component | Technology |
-|-----------|------------|
-| Runtime | Cloudflare Workers (V8 Isolates) |
-| Storage | Cloudflare KV (Key-Value) |
-| QR Base | qrserver.com API |
-| QR Logo | Client-side Canvas API |
-| Auth | Cookie-based (Base64) |
-| Frontend | Vanilla JavaScript |
-| Theme | Black & White Minimal |
+| Component | Technology                       |
+| --------- | -------------------------------- |
+| Runtime   | Cloudflare Workers (V8 Isolates) |
+| Storage   | Cloudflare KV (Key-Value)        |
+| QR Base   | qrserver.com API                 |
+| QR Logo   | Client-side Canvas API           |
+| Auth      | Cookie-based (Base64)            |
+| Frontend  | Vanilla JavaScript               |
+| Theme     | Black & White Minimal            |
 
 ### Data Structure
 
 **KV Key Format:**
+
 ```
 subdomain:slug
 ```
 
 **KV Value (JSON):**
+
 ```json
 {
   "url": "https://example.com",
@@ -363,6 +382,7 @@ subdomain:slug
 ```
 
 **Special Keys:**
+
 ```
 subdomain-list → ["go", "blog", "promo"]
 ```
@@ -370,6 +390,7 @@ subdomain-list → ["go", "blog", "promo"]
 ### QR Code Generation
 
 #### SVG Format (Server-side)
+
 ```xml
 <svg width="2000" height="2000">
   <rect fill="white"/>                     <!-- Background -->
@@ -380,6 +401,7 @@ subdomain-list → ["go", "blog", "promo"]
 ```
 
 #### PNG/JPG Format (Client-side)
+
 ```javascript
 1. Workers generate SVG dengan logo
 2. Browser fetch SVG
@@ -392,6 +414,7 @@ subdomain-list → ["go", "blog", "promo"]
 ```
 
 **Kenapa client-side?**
+
 - Cloudflare Workers tidak punya Canvas API
 - Tidak bisa merge/composite raster images
 - Client-side conversion gratis & unlimited
@@ -401,16 +424,17 @@ subdomain-list → ["go", "blog", "promo"]
 
 ## 📊 Cloudflare Free Plan Limits
 
-| Resource | Limit | Usage | Status |
-|----------|-------|-------|--------|
-| Worker Size | 1 MB | 36 KB | 3.6% ✅ |
-| KV Reads | 100,000/day | Per redirect | ✅ |
-| KV Writes | 1,000/day | Per create | ✅ |
-| KV Storage | 1 GB | ~1KB/link | ✅ |
-| Requests | 100,000/day | All traffic | ✅ |
-| CPU Time | 10ms/req | ~2-5ms avg | ✅ |
+| Resource    | Limit       | Usage        | Status  |
+| ----------- | ----------- | ------------ | ------- |
+| Worker Size | 1 MB        | 36 KB        | 3.6% ✅ |
+| KV Reads    | 100,000/day | Per redirect | ✅      |
+| KV Writes   | 1,000/day   | Per create   | ✅      |
+| KV Storage  | 1 GB        | ~1KB/link    | ✅      |
+| Requests    | 100,000/day | All traffic  | ✅      |
+| CPU Time    | 10ms/req    | ~2-5ms avg   | ✅      |
 
 **Estimasi Kapasitas:**
+
 - **Links:** ~1,000,000 links (1GB storage)
 - **Redirects:** 100,000/day
 - **QR Downloads:** Unlimited (cached)
@@ -424,6 +448,7 @@ subdomain-list → ["go", "blog", "promo"]
 **Penyebab:** Password/email salah atau cookie expired
 
 **Solusi:**
+
 ```bash
 # 1. Check index.js → APass & AEmail
 # 2. Clear browser cookies
@@ -436,6 +461,7 @@ wrangler deploy
 **Penyebab:** KV ID salah atau tidak terbind
 
 **Solusi:**
+
 ```bash
 # 1. List KV namespaces
 wrangler kv:namespace list
@@ -456,6 +482,7 @@ wrangler deploy
 **Penyebab:** Logo terlalu besar atau format tidak didukung
 
 **Solusi:**
+
 1. Check logo size < 200KB
 2. Format supported: PNG, JPG, GIF
 3. Compress image: [TinyPNG.com](https://tinypng.com)
@@ -467,6 +494,7 @@ wrangler deploy
 **Penyebab:** URL invalid, expired, atau slug salah
 
 **Solusi:**
+
 1. Check URL valid (harus `https://` atau `http://`)
 2. Check expiration belum lewat
 3. Check slug format: lowercase, no space
@@ -475,6 +503,7 @@ wrangler deploy
 ### Deploy Gagal
 
 **Solusi:**
+
 ```bash
 # Clear cache
 wrangler dev --local=false
@@ -494,21 +523,22 @@ wrangler deploy --verbose
 ### Bulk Link Creation
 
 **Menggunakan API:**
+
 ```javascript
 // Contoh create 100 links
 for (let i = 1; i <= 100; i++) {
-  await fetch('https://worker.workers.dev/api/links', {
-    method: 'POST',
+  await fetch("https://worker.workers.dev/api/links", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
-      'Cookie': 'auth=YOUR_AUTH_COOKIE'
+      "Content-Type": "application/json",
+      Cookie: "auth=YOUR_AUTH_COOKIE",
     },
     body: JSON.stringify({
-      sub: 'go',
+      sub: "go",
       slug: `link${i}`,
       url: `https://example.com/page${i}`,
-      exp: null
-    })
+      exp: null,
+    }),
   });
 }
 ```
@@ -518,9 +548,11 @@ for (let i = 1; i <= 100; i++) {
 **Semua endpoint memerlukan auth cookie:**
 
 #### GET /api/links?sub={subdomain}
+
 List semua links di subdomain
 
 **Response:**
+
 ```json
 [
   {
@@ -535,9 +567,11 @@ List semua links di subdomain
 ```
 
 #### POST /api/links
+
 Create link baru
 
 **Request:**
+
 ```json
 {
   "sub": "go",
@@ -550,9 +584,11 @@ Create link baru
 ```
 
 #### DELETE /api/links
+
 Hapus link
 
 **Request:**
+
 ```json
 {
   "sub": "go",
@@ -561,12 +597,15 @@ Hapus link
 ```
 
 #### GET /api/subdomains
+
 List semua subdomains
 
 #### POST /api/subdomains
+
 Tambah subdomain baru
 
 **Request:**
+
 ```json
 {
   "subdomain": "blog"
@@ -576,6 +615,7 @@ Tambah subdomain baru
 ### Export Data
 
 **Menggunakan Wrangler:**
+
 ```bash
 # Export semua KV data
 wrangler kv:key list --binding=SHORTLINKS --prefix="go:" > links.txt
@@ -595,7 +635,7 @@ Edit `index.js` bagian CSS:
 ```javascript
 // Line ~500: Dashboard theme
 <style>
-  body { 
+  body {
     background: #f5f5f5;  /* Ganti dengan warna favorit */
     color: #000;
   }
@@ -610,7 +650,7 @@ Edit `index.js` bagian CSS:
 
 ```javascript
 const C = {
-  APath: "/admin",  // Ganti dari /shortlink ke /admin
+  APath: "/admin", // Ganti dari /shortlink ke /admin
   // ...
 };
 ```
@@ -630,7 +670,7 @@ const C = {
 
 ```javascript
 const C = {
-  DS: "s",  // Ganti dari "go" ke "s"
+  DS: "s", // Ganti dari "go" ke "s"
   // Link akan jadi: worker.dev/slug (subdomain "s")
 };
 ```
@@ -640,21 +680,23 @@ const C = {
 ## 🔒 Security Best Practices
 
 ### 1. Strong Password
+
 ```javascript
 // ❌ JANGAN:
-APass: "123456"
+APass: "123456";
 
 // ✅ LAKUKAN:
-APass: "My$tr0ngP@ssw0rd!2024"
+APass: "My$tr0ngP@ssw0rd!2024";
 ```
 
 ### 2. Unique Path
+
 ```javascript
 // ❌ JANGAN:
-APath: "/admin"  // Terlalu umum
+APath: "/admin"; // Terlalu umum
 
 // ✅ LAKUKAN:
-APath: "/my-secret-panel-xyz"
+APath: "/my-secret-panel-xyz";
 ```
 
 ### 3. Environment Variables
@@ -662,11 +704,12 @@ APath: "/my-secret-panel-xyz"
 **Jangan hardcode credentials di code!**
 
 **Better approach:**
+
 ```javascript
 // wrangler.toml
-[vars]
-ADMIN_PASS = "secret123"
-ADMIN_EMAIL = "admin@example.com"
+[vars];
+ADMIN_PASS = "secret123";
+ADMIN_EMAIL = "admin@example.com";
 
 // index.js
 const C = {
@@ -678,6 +721,7 @@ const C = {
 ### 4. Rate Limiting
 
 **Tambah rate limit untuk API:**
+
 ```javascript
 // Simple rate limit (dalam development)
 const rateLimits = new Map();
@@ -685,15 +729,15 @@ const rateLimits = new Map();
 function checkRateLimit(ip) {
   const now = Date.now();
   const limit = rateLimits.get(ip) || { count: 0, reset: now + 60000 };
-  
+
   if (now > limit.reset) {
     limit.count = 0;
     limit.reset = now + 60000;
   }
-  
+
   limit.count++;
   rateLimits.set(ip, limit);
-  
+
   return limit.count <= 100; // 100 requests per minute
 }
 ```
@@ -705,6 +749,7 @@ function checkRateLimit(ip) {
 ### 1. Enable Caching
 
 QR codes sudah di-cache 24 jam:
+
 ```javascript
 headers: {
   "Cache-Control": "public, max-age=86400"
@@ -720,6 +765,7 @@ headers: {
 ### 3. Clean Expired Links
 
 Jalankan periodik:
+
 ```bash
 # Clear expired links manually
 wrangler kv:key list --binding=SHORTLINKS | grep "exp" | ...
@@ -739,7 +785,7 @@ wrangler tail
 
 ## 🤝 Contributing
 
-Contributions are welcome! 
+Contributions are welcome!
 
 **Cara kontribusi:**
 
@@ -759,6 +805,7 @@ Contributions are welcome!
 5. Open Pull Request
 
 **Guidelines:**
+
 - ✅ Test di local dulu (`wrangler dev`)
 - ✅ Keep file size < 100KB
 - ✅ Add comments untuk code baru
@@ -769,6 +816,7 @@ Contributions are welcome!
 ## 📝 Roadmap
 
 ### ✅ Completed (v2.0)
+
 - [x] URL Shortener with workers.dev
 - [x] QR Code with logo (PNG/JPG/SVG)
 - [x] Link expiration & auto-delete
@@ -781,12 +829,14 @@ Contributions are welcome!
 - [x] File size optimization (36KB)
 
 ### 🚧 In Progress
+
 - [ ] Custom QR colors & presets
 - [ ] Bulk CSV upload
 - [ ] Export analytics to CSV
 - [ ] Password-protected links
 
 ### 💡 Future Ideas
+
 - [ ] Link scheduling
 - [ ] QR templates gallery
 - [ ] Multi-user support
@@ -840,12 +890,14 @@ Free to use, modify, and distribute! ❤️
 ## ⭐ Credits
 
 **Built with:**
+
 - ☁️ [Cloudflare Workers](https://workers.cloudflare.com/)
 - 🔑 [Cloudflare KV](https://www.cloudflare.com/products/workers-kv/)
 - 📱 [QR Server API](https://goqr.me/api/)
 - 🎨 Vanilla JavaScript (No framework!)
 
 **Special thanks:**
+
 - Cloudflare team untuk platform gratis yang luar biasa
 - QR Server API untuk free QR generation
 - Community untuk feedback dan suggestions
@@ -855,26 +907,31 @@ Free to use, modify, and distribute! ❤️
 ## 🎉 Quick Reference
 
 ### Instalasi 1-Line (Windows)
+
 ```powershell
 git clone https://github.com/jhopan/ShortlinkCFWorkerByJhopan.git; cd ShortlinkCFWorkerByJhopan; .\scripts\setup.ps1
 ```
 
 ### Instalasi 1-Line (Linux/Mac)
+
 ```bash
 git clone https://github.com/jhopan/ShortlinkCFWorkerByJhopan.git && cd ShortlinkCFWorkerByJhopan && chmod +x scripts/setup.sh && ./scripts/setup.sh
 ```
 
 ### Deploy Ulang
+
 ```bash
 wrangler deploy
 ```
 
 ### Check Logs
+
 ```bash
 wrangler tail
 ```
 
 ### Update Code
+
 ```bash
 git pull origin main
 wrangler deploy
